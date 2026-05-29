@@ -2,31 +2,19 @@
 //  terminal_translatorApp.swift
 //  terminal-translator
 //
-//  Created by Gabriel Arruda on 29/05/26.
-//
 
 import SwiftUI
-import SwiftData
 
 @main
 struct terminal_translatorApp: App {
-    var sharedModelContainer: ModelContainer = {
-        let schema = Schema([
-            Item.self,
-        ])
-        let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
-
-        do {
-            return try ModelContainer(for: schema, configurations: [modelConfiguration])
-        } catch {
-            fatalError("Could not create ModelContainer: \(error)")
-        }
-    }()
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {
-        WindowGroup {
-            ContentView()
+        // We only define Settings scene because the main window is managed by AppDelegate
+        // to have the exact floating panel behavior we want without a dock icon.
+        Settings {
+            PreferencesView()
+                .environmentObject(appDelegate.preferences)
         }
-        .modelContainer(sharedModelContainer)
     }
 }
