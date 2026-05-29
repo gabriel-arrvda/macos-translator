@@ -1,40 +1,43 @@
 # terminal-translator
 
-Um aplicativo/utility para traduzir texto usando provedores de IA, incluindo Gemini, com preferências de usuário e estilos de tradução. Este repositório contém código Swift voltado a plataformas Apple (via Xcode).
+Um aplicativo macOS para traduzir texto usando provedores de IA, incluindo Google Gemini, com preferências de usuário e estilos de tradução.
 
-> Observação: Este README foi gerado com base no contexto disponível. Seções marcadas com "[Confirme]" podem precisar de ajustes conforme a estrutura real do projeto.
+> Observação: Este README foi ajustado para macOS. Seções marcadas com "[Confirme]" podem precisar de ajustes conforme a estrutura real do seu projeto (nomes de targets, telas, etc.).
 
 ## Visão Geral
+- Plataforma: macOS (app).
 - Núcleo: `TranslationProvider` (protocolo) com implementações como `GeminiTranslationProvider` para chamar a API do Google Gemini.
 - Preferências: `TranslatorPreferences` armazena configurações como a chave de API (`geminiAPIKey`).
 - Idiomas e Estilos: Tipos como `Language` e `TranslationStyle` controlam idioma de origem/alvo e instruções de estilo (formalidade, tom, etc.).
-- Tratamento de Erros: Tipos como `TranslationError` encapsulam erros comuns (chave ausente, rede, parsing, etc.).
-- Interface [Confirme]: Pode ser um app macOS/iOS com UI em SwiftUI ou AppKit. Caso seja um utilitário de terminal, o alvo pode ser um executável CLI.
+- Tratamento de Erros: `TranslationError` encapsula erros comuns (chave ausente, rede, parsing, etc.).
+- UI [Confirme]: Interface em SwiftUI/AppKit para entrada de texto, seleção de idiomas e estilo, e visualização do resultado.
 
-## Fluxo de Tradução (Exemplo)
+## Fluxo de Tradução
 1. Verificação de disponibilidade: `isAvailable` retorna true quando a `geminiAPIKey` está configurada.
-2. Preparação do prompt: Combina idioma de origem, destino e `style.promptInstruction` com regras claras para retorno somente do texto traduzido.
-3. Chamada da API Gemini: `POST` para `models/gemini-3.1-flash-lite:generateContent` com `temperature` baixo (0.2) e `maxOutputTokens` elevado.
-4. Parsing da resposta: Extrai `candidates[0].content.parts[0].text` e retorna o resultado sem quebras desnecessárias.
+2. Preparação do prompt: Combina idioma de origem, destino e `style.promptInstruction` com regras para retornar somente o texto traduzido.
+3. Chamada da API Gemini: `POST` para `models/gemini-3.1-flash-lite:generateContent` com `temperature` 0.2 e `maxOutputTokens` 8192.
+4. Parsing da resposta: Extrai `candidates[0].content.parts[0].text` e retorna o texto podado.
 
 ## Requisitos
 - Xcode 15+ [Confirme]
 - Swift 5.9+ [Confirme]
 - macOS 13+ para desenvolvimento [Confirme]
-- Chave de API do Google Gemini (configure em Preferências ou variável de ambiente; ver seção Configuração)
+- Chave de API do Google Gemini
 
-## Configuração
-1. Obtenha uma chave de API do Gemini em: https://ai.google.dev
-2. No app, defina a chave em `TranslatorPreferences.geminiAPIKey` (via UI de Preferências ou arquivo de configuração) [Confirme].
-3. Opcional: Use variáveis de ambiente ou Keychain para armazenar a chave de forma segura [Confirme].
+## Configuração da Chave de API (macOS)
+- Abra o app e acesse a tela de Preferências [Confirme].
+- Insira sua chave em `Gemini API Key` para habilitar o provedor.
+- Alternativas avançadas:
+  - Keychain: armazenar e ler com segurança.
+  - Variáveis de ambiente: carregar no launch do app [Confirme].
 
-## Execução Local (Desenvolvimento)
-- Abra o projeto no Xcode.
-- Selecione o esquema alvo (App ou CLI) [Confirme].
-- Pressione Run (⌘R).
+## Executando em Desenvolvimento (macOS)
+1. Abra o projeto no Xcode.
+2. Selecione o esquema do app macOS.
+3. Ajuste Signing & Capabilities (Time/Team) caso necessário.
+4. Run (⌘R) para iniciar o app.
 
-Para testar a camada de tradução sem UI, você pode criar um snippet simples:
-
+Para testar a camada de tradução isoladamente:
 ```swift
 let provider = GeminiTranslationProvider(preferences: TranslatorPreferences(geminiAPIKey: "SUA_CHAVE"))
 Task {
