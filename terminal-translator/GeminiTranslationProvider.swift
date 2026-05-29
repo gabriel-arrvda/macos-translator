@@ -19,7 +19,7 @@ final class GeminiTranslationProvider: TranslationProvider {
 
     func translate(text: String, from: String?, to: String, style: TranslationStyle) async throws -> String {
         let apiKey = preferences.geminiAPIKey
-        guard !apiKey.isEmpty else { throw TranslationError.apiKeyMissing }
+        guard !apiKey.isEmpty else { throw TranslationError.apiKeyMissing(provider: "Missing Gemini API key") }
 
         let targetName = Language.all.first { $0.id == to }?.name ?? to
         let sourceName: String = {
@@ -69,7 +69,7 @@ final class GeminiTranslationProvider: TranslationProvider {
         }
         guard http.statusCode == 200 else {
             if http.statusCode == 400 || http.statusCode == 403 {
-                throw TranslationError.apiKeyMissing
+                throw TranslationError.apiKeyMissing(provider: "Invalid or unauthorized Gemini API key")
             }
             throw TranslationError.networkError("HTTP \(http.statusCode)")
         }
@@ -87,3 +87,4 @@ final class GeminiTranslationProvider: TranslationProvider {
         return result.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
+

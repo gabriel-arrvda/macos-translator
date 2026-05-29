@@ -6,11 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		16E594852FCA1E9400E3853D /* .gitignore 2 in Resources */ = {isa = PBXBuildFile; fileRef = 16E594722FCA1E9400E3853D /* .gitignore 2 */; };
-		16E594872FCA1E9400E3853D /* README 2.md in Resources */ = {isa = PBXBuildFile; fileRef = 16E5947D2FCA1E9400E3853D /* README 2.md */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		16D7A12B2FC9FF560056EE77 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -32,8 +27,6 @@
 		16D7A11B2FC9FF530056EE77 /* terminal-translator.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "terminal-translator.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		16D7A12A2FC9FF560056EE77 /* terminal-translatorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "terminal-translatorTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		16D7A1342FC9FF560056EE77 /* terminal-translatorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "terminal-translatorUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
-		16E594722FCA1E9400E3853D /* .gitignore 2 */ = {isa = PBXFileReference; lastKnownFileType = text; path = ".gitignore 2"; sourceTree = "<group>"; };
-		16E5947D2FCA1E9400E3853D /* README 2.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = "README 2.md"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -86,8 +79,6 @@
 				16D7A12D2FC9FF560056EE77 /* terminal-translatorTests */,
 				16D7A1372FC9FF560056EE77 /* terminal-translatorUITests */,
 				16D7A11C2FC9FF530056EE77 /* Products */,
-				16E5947D2FCA1E9400E3853D /* README 2.md */,
-				16E594722FCA1E9400E3853D /* .gitignore 2 */,
 			);
 			sourceTree = "<group>";
 		};
@@ -221,8 +212,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				16E594852FCA1E9400E3853D /* .gitignore 2 in Resources */,
-				16E594872FCA1E9400E3853D /* README 2.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
