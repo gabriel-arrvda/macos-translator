@@ -34,6 +34,13 @@ extension Color {
     static let textSecondary = Color.secondary
     static let textTertiary  = Color(NSColor.tertiaryLabelColor)
     static let surfaceLight  = Color(NSColor.controlBackgroundColor).opacity(0.6)
+    static let panelBackground = Color(NSColor.windowBackgroundColor)
+    static let panelTopGlow = Color.accent.opacity(0.16)
+    static let surfaceBase = Color(NSColor.controlBackgroundColor).opacity(0.72)
+    static let surfaceElevated = Color.white.opacity(0.08)
+    static let borderSubtle = Color.white.opacity(0.10)
+    static let shadowStrong = Color.black.opacity(0.18)
+    static let shadowSoft = Color.black.opacity(0.08)
 }
 
 // MARK: - VisualEffectView
@@ -54,5 +61,67 @@ struct VisualEffectView: NSViewRepresentable {
     func updateNSView(_ v: NSVisualEffectView, context: Context) {
         v.material = material
         v.blendingMode = blendingMode
+    }
+}
+
+// MARK: - Shared Styles
+
+struct GlassCardModifier: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.surfaceElevated, Color.surfaceBase],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .stroke(Color.borderSubtle, lineWidth: 1)
+            )
+            .shadow(color: .shadowSoft, radius: 10, x: 0, y: 8)
+    }
+}
+
+struct CapsuleButtonModifier: ViewModifier {
+    let filled: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                Capsule(style: .continuous)
+                    .fill(
+                        filled
+                        ? AnyShapeStyle(
+                            LinearGradient(
+                                colors: [Color.accent.opacity(0.95), Color.accent.opacity(0.72)],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        : AnyShapeStyle(Color.surfaceLight)
+                    )
+            )
+            .overlay(
+                Capsule(style: .continuous)
+                    .stroke(filled ? Color.white.opacity(0.14) : Color.borderSubtle, lineWidth: 1)
+            )
+            .shadow(color: filled ? .accent.opacity(0.24) : .clear, radius: 10, x: 0, y: 6)
+    }
+}
+
+extension View {
+    func glassCard() -> some View {
+        modifier(GlassCardModifier())
+    }
+
+    func capsuleButtonStyle(filled: Bool = false) -> some View {
+        modifier(CapsuleButtonModifier(filled: filled))
     }
 }

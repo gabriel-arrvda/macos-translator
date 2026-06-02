@@ -11,45 +11,45 @@ struct PreferencesView: View {
     var body: some View {
         TabView {
             // General Tab
-            Form {
-                Section(header: Text("Appearance").bold()) {
-                    Picker("Theme", selection: $preferences.theme) {
-                        ForEach(AppTheme.allCases, id: \.self) { theme in
-                            Text(theme.label).tag(theme)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    preferenceCard(title: "Appearance", subtitle: "Control the visual mood of the app") {
+                        Picker("Theme", selection: $preferences.theme) {
+                            ForEach(AppTheme.allCases, id: \.self) { theme in
+                                Text(theme.label).tag(theme)
+                            }
                         }
+                        .pickerStyle(.segmented)
                     }
-                    .pickerStyle(.segmented)
-                    .padding(.bottom, 10)
-                }
 
-                Section(header: Text("Translation Style").bold()) {
-                    Picker("Default Style", selection: $preferences.translationStyle) {
-                        ForEach(TranslationStyle.allCases, id: \.self) { style in
-                            Text(style.label).tag(style)
+                    preferenceCard(title: "Translation Style", subtitle: "Set the default tone for results") {
+                        Picker("Default Style", selection: $preferences.translationStyle) {
+                            ForEach(TranslationStyle.allCases, id: \.self) { style in
+                                Text(style.label).tag(style)
+                            }
                         }
+                        .pickerStyle(.radioGroup)
                     }
-                    .pickerStyle(.radioGroup)
-                    .padding(.bottom, 10)
-                }
 
-                Section(header: Text("Engine").bold()) {
-                    Toggle("Prefer Apple Translation (Offline)", isOn: $preferences.preferLocalTranslation)
-                        .help("Requires macOS 14.4+ and downloaded language models.")
-                }
+                    preferenceCard(title: "Engine", subtitle: "Choose the preferred translation route") {
+                        Toggle("Prefer Apple Translation (Offline)", isOn: $preferences.preferLocalTranslation)
+                            .help("Requires macOS 14.4+ and downloaded language models.")
+                    }
 
-                Section(header: Text("Behavior").bold()) {
-                    Toggle("Close panel on focus loss", isOn: $preferences.closeOnFocusLoss)
+                    preferenceCard(title: "Behavior", subtitle: "Adjust how the floating panel reacts") {
+                        Toggle("Close panel on focus loss", isOn: $preferences.closeOnFocusLoss)
+                    }
                 }
+                .padding(20)
             }
-            .padding(20)
             .tabItem {
                 Label("General", systemImage: "gearshape")
             }
 
             // API Keys Tab
-            Form {
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    preferenceCard(title: "Gemini API Key", subtitle: "Used when cloud fallback is required") {
                         Text("Gemini is used as a fallback when offline translation is unavailable or fails.")
                             .font(.system(size: 12))
                             .foregroundColor(.secondary)
@@ -63,16 +63,14 @@ struct PreferencesView: View {
                                 .foregroundColor(.accent)
                         }
                     }
-                } header: {
-                    Text("Gemini API Key").bold()
                 }
+                .padding(20)
             }
-            .padding(20)
             .tabItem {
                 Label("API", systemImage: "key")
             }
         }
-        .frame(width: 450, height: 280)
+        .frame(width: 520, height: 360)
         .padding()
         .preferredColorScheme(colorScheme)
     }
@@ -83,5 +81,23 @@ struct PreferencesView: View {
         case .light: return .light
         case .dark: return .dark
         }
+    }
+
+    @ViewBuilder
+    private func preferenceCard<Content: View>(title: String, subtitle: String, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.textPrimary)
+                Text(subtitle)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.textSecondary)
+            }
+
+            content()
+        }
+        .padding(18)
+        .glassCard()
     }
 }

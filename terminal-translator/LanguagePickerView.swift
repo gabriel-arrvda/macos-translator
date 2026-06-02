@@ -25,17 +25,25 @@ struct LanguagePickerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text(title)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundColor(.textPrimary)
-                .padding(.top, 16)
-                .padding(.bottom, 12)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(title)
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundColor(.textPrimary)
+
+                Text("Choose the language used in your translation flow")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
+            .padding(.bottom, 12)
 
             TextField("Search language...", text: $searchText)
                 .textFieldStyle(.plain)
-                .padding(8)
-                .background(Color.white.opacity(0.1))
-                .cornerRadius(6)
+                .padding(10)
+                .background(Color.surfaceLight)
+                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .padding(.horizontal, 16)
                 .padding(.bottom, 12)
 
@@ -64,7 +72,16 @@ struct LanguagePickerView: View {
             .listStyle(.sidebar)
         }
         .frame(width: 260, height: 400)
-        .background(VisualEffectView(material: .popover, blendingMode: .behindWindow))
+        .background(
+            ZStack {
+                VisualEffectView(material: .popover, blendingMode: .behindWindow)
+                LinearGradient(
+                    colors: [Color.white.opacity(0.06), .clear],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            }
+        )
     }
 
     private func select(_ id: String) {
@@ -100,7 +117,11 @@ private struct LanguageRow: View {
             .padding(.horizontal, 8)
             .background(
                 RoundedRectangle(cornerRadius: 6)
-                    .fill(isSelected ? Color.accent.opacity(0.15) : (isHovered ? Color.white.opacity(0.08) : Color.clear))
+                    .fill(isSelected ? Color.accent.opacity(0.16) : (isHovered ? Color.white.opacity(0.08) : Color.clear))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(isSelected ? Color.accent.opacity(0.22) : Color.clear, lineWidth: 1)
             )
             .contentShape(Rectangle())
         }
